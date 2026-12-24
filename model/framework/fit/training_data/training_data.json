@@ -1,0 +1,37 @@
+{
+  "eos_id": "eos85mn",
+  "slug": "farm-representation",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The authors published the whole pretraining set, about 20 million molecules, on Hugging Face. It mixes ChEMBL 25, ZINC15 and 13 supplier catalogues, and the files do not say which molecule came from where.",
+  "licence_note": "The Hugging Face page says MIT, but the authors do not own the source data. The October values are kept: CC BY-SA 3.0 for the ChEMBL part and NOASSERTION for ZINC15 and the suppliers.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "farm-corpus-20m",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "FG-enhanced-SMILES_20M: ChEMBL 25, 4 million molecules from ZINC15 and 13 supplier catalogues",
+      "n_compounds": 19739890,
+      "label_type": "none",
+      "reason_code": "public_dataset",
+      "reason": "Public on Hugging Face: 19.7 million molecules, 985 MB as plain SMILES.",
+      "dataset_url": "https://huggingface.co/datasets/thaonguyen217/FG-enhanced-SMILES_20M",
+      "data_license": "CC-BY-SA-3.0 AND NOASSERTION",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Paper (arXiv 2410.02082), appendix table 7 and the training setup: 20 million SMILES. The authors' data/download_small_corpus.py names this dataset. Rows counted in Standard_SMILES_20M.csv on 2026-12-24. The shipped weights have the same size as the authors' model.safetensors (410,941,316 bytes).",
+      "confidence": "high",
+      "note": "The sources in table 7 add up to 24.5 million; duplicates, invalid SMILES and MoleculeNet molecules were then removed. The masked-language model was trained first, then aligned with a graph model of functional groups built from the same molecules."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
